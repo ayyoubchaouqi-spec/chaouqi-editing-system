@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KIT_04 · Save Workout Ribbon — CHAOUQI FIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,900&family=Cairo:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cairo', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  @media (max-width: 360px) { .stage { transform: scale(0.86); } }
+  
+            .save-card {
+              display: inline-flex; align-items: center; gap: 12px;
+              padding: 11px 17px; border-radius: 14px;
+              background: linear-gradient(135deg, #16161C, #0A0A0E);
+              border: 1.5px solid rgba(255,255,255,0.14);
+              box-shadow: 0 14px 36px rgba(0,0,0,0.52);
+              animation: svIn 3.8s cubic-bezier(0.22,1,0.36,1) infinite;
+            }
+            .bm { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.06); display: grid; place-items: center; animation: bmBg 3.8s ease infinite; flex-shrink: 0; }
+            .bm svg { width: 20px; height: 20px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; animation: bmFill 3.8s cubic-bezier(0.18,0.89,0.32,1.28) infinite; }
+            .copy { white-space: nowrap; }
+            .copy strong { display: block; color: #FFFFFF; font-size: 14px; font-weight: 900; }
+            .copy span { display: block; color: #A1A1AA; font-size: 11px; font-weight: 700; }
+            .badge { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 6px; transform: skewX(-10deg); background: #E5192D; color: #FFFFFF; opacity: 0; animation: savedTag 3.8s ease infinite; white-space: nowrap; }
+            @keyframes svIn { 0% { transform: translateX(20px); opacity: 0; } 14%, 88% { transform: translateX(0); opacity: 1; } 98%, 100% { transform: translateX(-14px); opacity: 0; } }
+            @keyframes bmBg { 0%, 42% { background: rgba(255,255,255,0.06); } 48%, 100% { background: #E5192D; } }
+            @keyframes bmFill { 0%, 42% { transform: scale(1); fill: none; } 49% { transform: scale(1.26); fill: #FFFFFF; } 58%, 100% { transform: scale(1); fill: #FFFFFF; } }
+            @keyframes savedTag { 0%, 46% { opacity: 0; transform: skewX(-10deg) scale(0.8); } 54%, 100% { opacity: 1; transform: skewX(-10deg) scale(1); } }
+            
+</style>
+</head>
+<body>
+  <div class="stage">
+    
+            <div class="save-card">
+              <div class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="copy">
+                <strong>سجّل التمرين لـ لاصال</strong>
+                <span>باش ترجع ليه وقت الحصة</span>
+              </div>
+              <span class="badge" dir="ltr">SAVED ✓</span>
+            </div>
+            
+  </div>
+</body>
+</html>

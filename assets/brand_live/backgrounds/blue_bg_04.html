@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BG_04 · Crisp Paper Studio Glow — Ayyoub Chaouqi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: linear-gradient(180deg, #F8FAFC 0%, #F5F5F7 55%, #EBEEF5 100%);
+    }
+    .stage { position: fixed; inset: 0; overflow: hidden; }
+    .paper-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(16, 64, 224, 0.16) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 20%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 20%, transparent 90%);
+    }
+    .azure-wash {
+      position: absolute; width: 60vw; height: 60vw; top: -24%; right: -12%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(41, 121, 255, 0.14) 0%, rgba(147, 197, 253, 0.07) 52%, transparent 74%);
+      filter: blur(70px);
+    }
+    .glass-lens {
+      position: absolute; width: 28vw; height: 28vw; bottom: -10%; left: 6%; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(147, 197, 253, 0.16) 68%, transparent 100%);
+      border: 1px solid rgba(41, 121, 255, 0.12);
+      filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="paper-dots" id="dots"></div>
+    <div class="azure-wash" id="wash"></div>
+    <div class="glass-lens" id="lens"></div>
+  </div>
+  <script>
+    const dots = document.getElementById("dots"), wash = document.getElementById("wash"), lens = document.getElementById("lens");
+    function render(sec) {
+      const w = 0.5 - 0.5 * Math.cos(sec * 0.4);
+      dots.style.transform = `translate3d(${(w * 14).toFixed(2)}px, ${(w * 10).toFixed(2)}px, 0)`;
+      wash.style.transform = `translate3d(${(-40 * w).toFixed(2)}px, ${(30 * w).toFixed(2)}px, 0) scale(${(1 + 0.08 * w).toFixed(3)})`;
+      lens.style.transform = `translate3d(${(32 * w).toFixed(2)}px, ${(-26 * w).toFixed(2)}px, 0)`;
+    }
+    let manual = false;
+    window.seek = (sec) => { manual = true; render(sec); };
+    const t0 = performance.now();
+    (function loop(now) { if (!manual) render((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+  </script>
+</body>
+</html>
+

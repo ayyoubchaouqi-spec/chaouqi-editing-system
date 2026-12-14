@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TR_02 · Velocity Whip-Pan — CHAOUQI FilmLab</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #050A19; }
+  .stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #050A19; }
+  .scene { position: absolute; inset: 0; overflow: hidden; will-change: transform, filter, opacity; }
+  .scene video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; display: block; }
+
+  .scene-a { animation: whipA 3.6s linear infinite; }
+  .scene-b { opacity: 0; animation: whipB 3.6s linear infinite; }
+
+  .whip-streak {
+    position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(41,121,255,0.30) 48%, rgba(147,197,253,0.24) 52%, transparent 100%);
+    animation: streakHit 1.8s ease-out infinite;
+  }
+
+  @keyframes whipA {
+    0%, 19%   { opacity: 1; transform: translateX(0%) scale(1); filter: blur(0px); animation-timing-function: cubic-bezier(0.895, 0.03, 0.685, 0.22); }
+    24.9%     { opacity: 0.35; transform: translateX(-22%) scale(1.08); filter: blur(15px); }
+    25%, 74.9%{ opacity: 0; transform: translateX(22%) scale(1.08); filter: blur(15px); }
+    75%       { opacity: 0.45; transform: translateX(22%) scale(1.08); filter: blur(15px); animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); }
+    84%, 100% { opacity: 1; transform: translateX(0%) scale(1); filter: blur(0px); }
+  }
+
+  @keyframes whipB {
+    0%, 24.9% { opacity: 0; transform: translateX(22%) scale(1.08); filter: blur(15px); }
+    25%       { opacity: 0.45; transform: translateX(22%) scale(1.08); filter: blur(15px); animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); }
+    34%, 69%  { opacity: 1; transform: translateX(0%) scale(1); filter: blur(0px); animation-timing-function: cubic-bezier(0.895, 0.03, 0.685, 0.22); }
+    74.9%     { opacity: 0.35; transform: translateX(-22%) scale(1.08); filter: blur(15px); }
+    75%, 100% { opacity: 0; transform: translateX(22%) scale(1.08); filter: blur(15px); }
+  }
+
+  @keyframes streakHit {
+    0%, 44%   { opacity: 0; transform: translateX(35%); }
+    50%       { opacity: 1; transform: translateX(0%); }
+    62%, 100% { opacity: 0; transform: translateX(-35%); }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="scene scene-a"><video autoplay muted loop playsinline src="previews/ay_tr02_a_gate.mp4"></video></div>
+    <div class="scene scene-b"><video autoplay muted loop playsinline src="previews/ay_tr02_b_courtyard.mp4"></video></div>
+    <div class="whip-streak"></div>
+  </div>
+</body>
+</html>

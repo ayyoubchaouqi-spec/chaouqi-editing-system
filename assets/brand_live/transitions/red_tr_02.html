@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TR_02 · Velocity Whip-Pan — CHAOUQI FIT</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #08080A; }
+  .stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #08080A; }
+  .scene { position: absolute; inset: 0; overflow: hidden; will-change: transform, filter, opacity; }
+  .scene video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; }
+
+  /* Cut-the-Curve X-axis Velocity-Matched Whip-Pan (seamless A -> B -> A ping-pong, 3.6s cycle) */
+  .scene-a { animation: whipA 3.6s linear infinite; }
+  .scene-b { opacity: 0; animation: whipB 3.6s linear infinite; }
+
+  /* Subtle directional optical light streak on the seam cut only (zero shape boxes) */
+  .whip-streak {
+    position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(229,25,45,0.28) 48%, rgba(255,255,255,0.22) 52%, transparent 100%);
+    animation: streakHit 1.8s ease-out infinite;
+  }
+
+  /* Scene A: hold 0-19%, power4.in whip-out left 19-25%, hidden 25-75%, power4.out arrive from right 75-83%, hold 83-100% */
+  @keyframes whipA {
+    0%, 19%   { opacity: 1; transform: translateX(0%) scale(1); filter: blur(0px); animation-timing-function: cubic-bezier(0.895, 0.03, 0.685, 0.22); }
+    24.9%     { opacity: 0.35; transform: translateX(-22%) scale(1.08); filter: blur(15px); }
+    25%, 74.9%{ opacity: 0; transform: translateX(22%) scale(1.08); filter: blur(15px); }
+    75%       { opacity: 0.45; transform: translateX(22%) scale(1.08); filter: blur(15px); animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); }
+    84%, 100% { opacity: 1; transform: translateX(0%) scale(1); filter: blur(0px); }
+  }
+
+  /* Scene B: hidden 0-25%, power4.out arrive from right 25-34%, hold 34-69%, power4.in whip-out left 69-75%, hidden 75-100% */
+  @keyframes whipB {
+    0%, 24.9% { opacity: 0; transform: translateX(22%) scale(1.08); filter: blur(15px); }
+    25%       { opacity: 0.45; transform: translateX(22%) scale(1.08); filter: blur(15px); animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); }
+    34%, 69%  { opacity: 1; transform: translateX(0%) scale(1); filter: blur(0px); animation-timing-function: cubic-bezier(0.895, 0.03, 0.685, 0.22); }
+    74.9%     { opacity: 0.35; transform: translateX(-22%) scale(1.08); filter: blur(15px); }
+    75%, 100% { opacity: 0; transform: translateX(22%) scale(1.08); filter: blur(15px); }
+  }
+
+  @keyframes streakHit {
+    0%, 44% { opacity: 0; transform: translateX(35%); }
+    50%     { opacity: 1; transform: translateX(0%); }
+    62%, 100% { opacity: 0; transform: translateX(-35%); }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="scene scene-a"><video autoplay muted loop playsinline src="previews/tr02_a_plan.mp4"></video></div>
+    <div class="scene scene-b"><video autoplay muted loop playsinline src="previews/tr02_b_bench.mp4"></video></div>
+    <div class="whip-streak"></div>
+  </div>
+</body>
+</html>

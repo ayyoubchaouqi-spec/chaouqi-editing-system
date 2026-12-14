@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BG_03 · Kinetic Crimson Spotlight — CHAOUQI FIT</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #140407; }
+  .stage {
+    position: fixed; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 10%, rgba(229,25,45,0.52) 0%, rgba(153,27,27,0.22) 48%, #090507 100%);
+  }
+  .cone {
+    position: absolute; top: -18%; left: 50%; width: 90vw; height: 125%;
+    transform: translateX(-50%);
+    background: conic-gradient(from 180deg at 50% 0%, transparent 152deg, rgba(229,25,45,0.42) 174deg, rgba(255,255,255,0.16) 180deg, rgba(229,25,45,0.42) 186deg, transparent 208deg);
+    filter: blur(18px);
+    animation: sway 6s ease-in-out infinite;
+  }
+  .slash {
+    position: absolute; top: -25%; bottom: -25%; transform: skewX(-22deg);
+    background: linear-gradient(180deg, rgba(229,25,45,0.34), rgba(229,25,45,0.04));
+    border-left: 1px solid rgba(255,255,255,0.16);
+  }
+  .s1 { width: 18%; left: 12%; animation: slideA 7s ease-in-out infinite; }
+  .s2 { width: 10%; left: 36%; background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent); animation: slideB 7s ease-in-out infinite; }
+  .s3 { width: 22%; right: 8%; animation: slideA 8.5s ease-in-out infinite reverse; }
+  .floor-glow {
+    position: absolute; left: 10%; right: 10%; bottom: -18%; height: 36%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(229,25,45,0.48), transparent 72%);
+    filter: blur(28px); animation: fPulse 4.5s ease-in-out infinite;
+  }
+  @keyframes sway { 0%, 100% { transform: translateX(-50%) rotate(-4deg); } 50% { transform: translateX(-50%) rotate(4deg); } }
+  @keyframes slideA { 0%, 100% { transform: skewX(-22deg) translateX(-18px); opacity: 0.7; } 50% { transform: skewX(-22deg) translateX(26px); opacity: 1; } }
+  @keyframes slideB { 0%, 100% { transform: skewX(-22deg) translateX(22px); opacity: 0.45; } 50% { transform: skewX(-22deg) translateX(-16px); opacity: 0.85; } }
+  @keyframes fPulse { 0%, 100% { opacity: 0.65; transform: scaleX(0.95); } 50% { opacity: 1; transform: scaleX(1.08); } }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="cone"></div>
+    <div class="slash s1"></div>
+    <div class="slash s2"></div>
+    <div class="slash s3"></div>
+    <div class="floor-glow"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BG_02 · Sports Science Iron Grid — CHAOUQI FIT</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #09090C; }
+  .stage { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(160deg, #131318 0%, #09090C 60%, #0F070A 100%); }
+  .grid {
+    position: absolute; inset: -40px;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse 85% 78% at 50% 50%, #000 30%, transparent 92%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 50%, #000 30%, transparent 92%);
+    animation: drift 14s linear infinite;
+  }
+  .scan {
+    position: absolute; left: 0; right: 0; height: 2px; top: -10%;
+    background: linear-gradient(90deg, transparent 0%, rgba(229,25,45,0.85) 50%, transparent 100%);
+    box-shadow: 0 0 28px 6px rgba(229,25,45,0.45);
+    animation: scanY 5.2s cubic-bezier(0.45,0,0.55,1) infinite;
+  }
+  .wave-wrap { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); opacity: 0.72; }
+  .wave-wrap svg { width: 100%; height: 140px; display: block; }
+  .ecg-path {
+    fill: none; stroke: #E5192D; stroke-width: 2.5;
+    filter: drop-shadow(0 0 10px rgba(229,25,45,0.85));
+    stroke-dasharray: 1200; stroke-dashoffset: 1200;
+    animation: drawWave 4.2s linear infinite;
+  }
+  .hud-tick {
+    position: absolute; top: 14px; left: 16px; font-family: 'Segoe UI', sans-serif;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.18em; color: rgba(248,113,113,0.65);
+  }
+  @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(36px, 36px); } }
+  @keyframes scanY { 0% { top: -8%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 108%; opacity: 0; } }
+  @keyframes drawWave { 0% { stroke-dashoffset: 1200; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -1200; opacity: 0.25; } }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="grid"></div>
+    <div class="wave-wrap">
+      <svg viewBox="0 0 800 140" preserveAspectRatio="none">
+        <path class="ecg-path" d="M0,78 L160,78 L195,78 L218,52 L238,108 L262,22 L286,118 L308,68 L335,78 L520,78 L545,56 L568,102 L592,28 L615,112 L636,72 L668,78 L800,78" />
+      </svg>
+    </div>
+    <div class="scan"></div>
+    <div class="hud-tick">SPORTS SCIENCE · RPE TELEMETRY</div>
+  </div>
+</body>
+</html>

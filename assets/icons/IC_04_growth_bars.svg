@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="puckWell" cx="50%" cy="22%" r="76%">
+      <stop offset="0%" stop-color="#1E2C4F"/>
+      <stop offset="52%" stop-color="#0C1224"/>
+      <stop offset="100%" stop-color="#050A19"/>
+    </radialGradient>
+    <linearGradient id="rim-azure" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="22%" stop-color="#93C5FD" stop-opacity="0.78"/>
+      <stop offset="52%" stop-color="#1E3A8A" stop-opacity="0.40"/>
+      <stop offset="82%" stop-color="#2979FF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="rim-crimson" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="30%" stop-color="#EF4444" stop-opacity="0.78"/>
+      <stop offset="65%" stop-color="#1E293B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FCA5A5" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="rim-emerald" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#6EE7B7" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#2979FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="g-platinum" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#DCE8FF"/>
+      <stop offset="100%" stop-color="#7B97C9"/>
+    </linearGradient>
+    <linearGradient id="g-gunmetal" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="g-obs-inset" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2D52"/>
+      <stop offset="100%" stop-color="#070C1A"/>
+    </linearGradient>
+    <linearGradient id="g-azure-core" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="38%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="g-crimson-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECACA"/>
+      <stop offset="45%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <linearGradient id="g-emerald-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="45%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="f-puck" x="-25%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.72"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#10B981" flood-opacity="0.32"/>
+    </filter>
+    <filter id="f-depth" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#020510" flood-opacity="0.75"/>
+    </filter>
+    <filter id="f-azure-bloom" x="-45%" y="-45%" width="190%" height="190%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#2979FF" flood-opacity="0.85"/>
+    </filter>
+    <filter id="f-crimson-bloom" x="-45%" y="-45%" width="190%" height="190%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#EF4444" flood-opacity="0.88"/>
+    </filter>
+    <filter id="f-emerald-bloom" x="-45%" y="-45%" width="190%" height="190%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#10B981" flood-opacity="0.85"/>
+    </filter>
+    <clipPath id="wellClip"><rect x="14" y="14" width="100" height="100" rx="28"/></clipPath>
+  </defs>
+  <rect x="14" y="14" width="100" height="100" rx="28" fill="url(#puckWell)" stroke="url(#rim-emerald)" stroke-width="2.5" filter="url(#f-puck)"/>
+  <g clip-path="url(#wellClip)">
+    <path d="M4 8h120v36L4 68z" fill="#FFFFFF" fill-opacity="0.06"/>
+  </g>
+  <g filter="url(#f-depth)">
+    <svg x="32" y="32" width="64" height="64" viewBox="0 0 32 32" fill="none">
+      <path d="M5 24h22" stroke="#7B97C9" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+      <rect x="7" y="16" width="4.2" height="7.5" rx="1.3" fill="url(#g-platinum)" opacity="0.6"/>
+      <rect x="13.9" y="12" width="4.2" height="11.5" rx="1.3" fill="url(#g-platinum)"/>
+      <rect x="20.8" y="6.8" width="4.2" height="16.7" rx="1.3" fill="url(#g-emerald-core)" stroke="#FFFFFF" stroke-width="0.65" filter="url(#f-emerald-bloom)"/>
+    </svg>
+  </g>
+</svg>

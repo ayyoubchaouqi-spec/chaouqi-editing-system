@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BG_03 · Ultramarine Spotlight Depth — Ayyoub Chaouqi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, #2563EB 0%, #1040E0 48%, #050D2E 100%);
+    }
+    .stage { position: fixed; inset: 0; overflow: hidden; }
+    .bloom {
+      position: absolute; width: 64vw; height: 64vw; top: -18%; right: -12%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(147, 197, 253, 0.34), transparent 70%);
+      filter: blur(85px);
+    }
+    .ring {
+      position: absolute; top: 50%; left: 50%; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transform: translate(-50%, -50%);
+    }
+    .r1 { width: 42vw; height: 42vw; }
+    .r2 { width: 64vw; height: 64vw; border-style: dashed; border-color: rgba(191, 219, 254, 0.22); }
+    .r3 { width: 86vw; height: 86vw; border-color: rgba(255, 255, 255, 0.08); }
+    .glass-orb {
+      position: absolute; width: 16vw; height: 16vw; min-width: 90px; min-height: 90px;
+      bottom: 8%; left: 8%; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(41, 121, 255, 0.12) 65%, transparent 100%);
+      filter: blur(18px);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bloom" id="bloom"></div>
+    <div class="ring r1" id="r1"></div>
+    <div class="ring r2" id="r2"></div>
+    <div class="ring r3" id="r3"></div>
+    <div class="glass-orb" id="orb"></div>
+  </div>
+  <script>
+    const bloom = document.getElementById("bloom"), r1 = document.getElementById("r1"),
+          r2 = document.getElementById("r2"), r3 = document.getElementById("r3"), orb = document.getElementById("orb");
+    function render(sec) {
+      const w = 0.5 - 0.5 * Math.cos(sec * 0.45);
+      bloom.style.transform = `translate3d(${(-40 * w).toFixed(2)}px, ${(36 * w).toFixed(2)}px, 0) scale(${(1 + 0.1 * w).toFixed(3)})`;
+      r1.style.transform = `translate(-50%, -50%) scale(${(1 + 0.05 * w).toFixed(3)})`;
+      r2.style.transform = `translate(-50%, -50%) rotate(${(sec * 6).toFixed(2)}deg)`;
+      r3.style.transform = `translate(-50%, -50%) scale(${(1 - 0.03 * w).toFixed(3)})`;
+      orb.style.transform = `translate3d(${(35 * w).toFixed(2)}px, ${(-30 * w).toFixed(2)}px, 0)`;
+    }
+    let manual = false;
+    window.seek = (sec) => { manual = true; render(sec); };
+    const t0 = performance.now();
+    (function loop(now) { if (!manual) render((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+  </script>
+</body>
+</html>
+

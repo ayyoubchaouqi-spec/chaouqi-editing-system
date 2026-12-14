@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SM_04 · Save & Share Split Dock — CHAOUQI FilmLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  @media (max-width: 360px) { .stage { transform: scale(0.84); } }
+  
+            .dock {
+              display: inline-flex; align-items: stretch; border-radius: 12px; overflow: hidden;
+              background: linear-gradient(145deg, rgba(13,24,54,0.96), rgba(6,11,26,0.98));
+              border: 1px solid rgba(147,197,253,0.32);
+              box-shadow: 0 16px 38px rgba(2,6,20,0.58), inset 0 1px 0 rgba(219,234,254,0.22);
+              animation: dIn 3.8s cubic-bezier(0.22,1,0.36,1) infinite;
+            }
+            .half { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; white-space: nowrap; }
+            .half + .half { border-right: 1px solid rgba(147,197,253,0.18); background: rgba(41,121,255,0.08); }
+            .ic {
+              width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+              background: rgba(255,255,255,0.06); flex-shrink: 0;
+            }
+            .ic.save { animation: sBg 3.8s ease infinite; }
+            .ic.save svg { width: 16px; height: 16px; stroke: #FFF; fill: none; stroke-width: 2.2; animation: sFl 3.8s ease infinite; }
+            .ic.share svg { width: 16px; height: 16px; stroke: #93C5FD; fill: none; stroke-width: 2.2; }
+            .lbl strong { display: block; font-size: 13px; font-weight: 800; color: #FFFFFF; line-height: 1.15; }
+            .lbl span { display: block; font-size: 10px; font-weight: 600; color: #93C5FD; }
+            @keyframes dIn { 0% { transform: translateY(14px) scale(0.92); opacity: 0; } 14%, 86% { transform: translateY(0) scale(1); opacity: 1; } 98%, 100% { transform: translateY(-8px); opacity: 0; } }
+            @keyframes sBg { 0%, 40% { background: rgba(255,255,255,0.06); } 48%, 100% { background: #2979FF; box-shadow: 0 0 16px rgba(41,121,255,0.75); } }
+            @keyframes sFl { 0%, 40% { fill: none; transform: scale(1); } 48% { fill: #FFF; transform: scale(1.24); } 58%, 100% { fill: #FFF; transform: scale(1); } }
+            
+</style>
+</head>
+<body>
+  <div class="stage">
+    
+            <div class="dock">
+              <div class="half">
+                <div class="ic save"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+                <div class="lbl"><strong>سجّل الفيديو</strong><span>لوقت التطبيق</span></div>
+              </div>
+              <div class="half">
+                <div class="ic share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+                <div class="lbl"><strong>بارطاجي</strong><span>مع فريقك</span></div>
+              </div>
+            </div>
+            
+  </div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SM_03 · Comment Auto-DM Card — CHAOUQI FilmLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  @media (max-width: 360px) { .stage { transform: scale(0.86); } }
+  
+            .card {
+              width: 308px; border-radius: 15px; overflow: hidden;
+              background: #070E22;
+              border: 1.5px solid rgba(147,197,253,0.42);
+              box-shadow: 0 18px 42px rgba(2,6,20,0.62), 0 0 24px rgba(41,121,255,0.20);
+              animation: tIn 4.0s cubic-bezier(0.22,1,0.36,1) infinite;
+            }
+            /* Crisp Paper-White Top Section (Ayyoub Brand World Light Contrast) */
+            .top-white {
+              display: flex; align-items: center; justify-content: space-between; gap: 8px;
+              padding: 9px 13px;
+              background: #F5F7FB;
+              border-bottom: 1px solid rgba(41,121,255,0.18);
+            }
+            .top-white .lbl { font-size: 11.5px; font-weight: 800; color: #050B1D; white-space: nowrap; }
+            .top-white .tag {
+              font-family: 'Plus Jakarta Sans', sans-serif; font-size: 9.5px; font-weight: 800;
+              color: #FFFFFF; background: linear-gradient(135deg, #2979FF, #1040E0);
+              padding: 3px 8px; border-radius: 999px; letter-spacing: 0.06em; direction: ltr; flex-shrink: 0;
+            }
+            .body { padding: 11px 13px 13px; }
+            .row {
+              display: flex; align-items: center; justify-content: space-between; gap: 10px;
+              padding: 8px 11px; border-radius: 10px;
+              background: rgba(255,255,255,0.06); border: 1px solid rgba(147,197,253,0.22);
+            }
+            .typed {
+              font-size: 14.5px; font-weight: 800; color: #FFFFFF; white-space: nowrap; overflow: hidden;
+              border-left: 2.5px solid #2979FF; padding-left: 5px; width: 0;
+              animation: tw 4.0s steps(10,end) infinite;
+            }
+            .send {
+              width: 31px; height: 31px; border-radius: 9px; flex-shrink: 0;
+              background: linear-gradient(135deg, #2979FF, #1040E0);
+              display: grid; place-items: center;
+              animation: kp 4.0s ease infinite;
+            }
+            .send svg { width: 15px; height: 15px; fill: #FFFFFF; }
+            @keyframes tIn { 0% { transform: translateY(14px) scale(0.93); opacity: 0; } 12%, 88% { transform: translateY(0) scale(1); opacity: 1; } 98%, 100% { transform: translateY(-8px); opacity: 0; } }
+            @keyframes tw { 0%, 16% { width: 0; } 50%, 88% { width: 115px; } 100% { width: 0; } }
+            @keyframes kp { 0%, 52% { transform: scale(1); box-shadow: none; } 60% { transform: scale(1.16); box-shadow: 0 0 20px rgba(41,121,255,0.9); } 72%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(41,121,255,0.45); } }
+            
+</style>
+</head>
+<body>
+  <div class="stage">
+    
+            <div class="card">
+              <div class="top-white">
+                <span class="lbl">كتب هاد الكلمة فـ التعليق</span>
+                <span class="tag">AUTO DM</span>
+              </div>
+              <div class="body">
+                <div class="row">
+                  <div class="typed">النظام</div>
+                  <div class="send"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
+                </div>
+              </div>
+            </div>
+            
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BG_02 · Obsidian Azure Studio Grid — Ayyoub Chaouqi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: linear-gradient(180deg, #070B18 0%, #050A19 52%, #03050C 100%);
+    }
+    .stage { position: fixed; inset: 0; overflow: hidden; }
+    .grid-plane {
+      position: absolute; inset: -12%;
+      background-image:
+        linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+      background-size: 88px 88px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 15%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 15%, transparent 82%);
+    }
+    .spotlight {
+      position: absolute; width: 70vw; height: 70vw; top: -24%; left: 50%; margin-left: -35vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(41, 121, 255, 0.28) 0%, rgba(16, 64, 224, 0.1) 46%, transparent 72%);
+      filter: blur(70px);
+    }
+    .rim-arc {
+      position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none;
+      border: 1px solid rgba(147, 197, 253, 0.13);
+      transform: translate(-50%, -50%);
+    }
+    .arc-1 { width: 58vw; height: 58vw; }
+    .arc-2 { width: 82vw; height: 82vw; border-style: dashed; border-color: rgba(41, 121, 255, 0.14); }
+    .vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 90% 85% at 50% 50%, transparent 45%, rgba(2, 4, 10, 0.72) 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="grid-plane" id="grid"></div>
+    <div class="spotlight" id="spot"></div>
+    <div class="rim-arc arc-1" id="arc1"></div>
+    <div class="rim-arc arc-2" id="arc2"></div>
+    <div class="vignette"></div>
+  </div>
+  <script>
+    const grid = document.getElementById("grid"), spot = document.getElementById("spot"),
+          arc1 = document.getElementById("arc1"), arc2 = document.getElementById("arc2");
+    function render(sec) {
+      const w = 0.5 - 0.5 * Math.cos(sec * 0.42);
+      grid.style.transform = `translate3d(${(w * 28).toFixed(2)}px, ${(w * 16).toFixed(2)}px, 0)`;
+      spot.style.transform = `scale(${(1 + w * 0.12).toFixed(3)}) translate3d(0, ${(w * 24).toFixed(2)}px, 0)`;
+      arc1.style.transform = `translate(-50%, -50%) scale(${(1 + w * 0.04).toFixed(3)})`;
+      arc2.style.transform = `translate(-50%, -50%) rotate(${(sec * 4).toFixed(2)}deg)`;
+    }
+    let manual = false;
+    window.seek = (sec) => { manual = true; render(sec); };
+    const t0 = performance.now();
+    (function loop(now) { if (!manual) render((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+  </script>
+</body>
+</html>
+

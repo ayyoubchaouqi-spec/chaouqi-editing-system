@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KIT_01 · Like Impact Pop — CHAOUQI FIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,900&family=Cairo:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cairo', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  @media (max-width: 360px) { .stage { transform: scale(0.86); } }
+  
+            .pill {
+              position: relative; display: inline-flex; align-items: center; gap: 11px;
+              padding: 11px 18px; border-radius: 999px;
+              background: linear-gradient(145deg, #17171D, #09090C);
+              border: 1.5px solid rgba(229,25,45,0.52);
+              box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 26px rgba(229,25,45,0.24);
+              animation: pillPop 3.6s cubic-bezier(0.22,1,0.36,1) infinite;
+            }
+            .heart-wrap {
+              position: relative; width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+              background: rgba(229,25,45,0.16); display: grid; place-items: center;
+              animation: hBg 3.6s ease infinite;
+            }
+            .heart-wrap svg { width: 21px; height: 21px; animation: hBeat 3.6s cubic-bezier(0.18,0.89,0.32,1.28) infinite; }
+            .ring { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #E5192D; opacity: 0; animation: ringBurst 3.6s ease-out infinite; }
+            .txt { color: #FFFFFF; font-size: 14px; font-weight: 900; white-space: nowrap; }
+            .txt span { color: #FCA5A5; font-size: 10.8px; display: block; font-weight: 700; margin-top: -2px; }
+            .apex { width: 22px; height: 14px; opacity: 0.92; flex-shrink: 0; }
+            .apex img { width: 100%; height: 100%; object-fit: contain; display: block; }
+            .cursor { position: absolute; right: 24px; bottom: -16px; width: 22px; height: 22px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65)); animation: curTap 3.6s cubic-bezier(0.22,1,0.36,1) infinite; }
+            @keyframes pillPop { 0% { transform: scale(0.84) translateY(14px); opacity: 0; } 14%, 86% { transform: scale(1) translateY(0); opacity: 1; } 44% { transform: scale(0.95); } 50% { transform: scale(1.04); } 96%, 100% { transform: scale(0.9) translateY(-8px); opacity: 0; } }
+            @keyframes curTap { 0%, 16% { transform: translate(26px, 24px) scale(1); opacity: 0; } 32% { transform: translate(0, -14px) scale(1); opacity: 1; } 44% { transform: translate(-2px, -18px) scale(0.82); opacity: 1; } 54% { transform: translate(0, -14px) scale(1); opacity: 1; } 72%, 100% { transform: translate(18px, 16px) scale(0.9); opacity: 0; } }
+            @keyframes hBeat { 0%, 42% { transform: scale(1); fill: none; stroke: #FFFFFF; } 49% { transform: scale(1.36); fill: #E5192D; stroke: #E5192D; } 60%, 100% { transform: scale(1.06); fill: #E5192D; stroke: #E5192D; } }
+            @keyframes hBg { 0%, 42% { background: rgba(255,255,255,0.08); } 48%, 100% { background: rgba(229,25,45,0.28); } }
+            @keyframes ringBurst { 0%, 43% { transform: scale(0.7); opacity: 0; } 47% { opacity: 0.95; } 64%, 100% { transform: scale(1.85); opacity: 0; } }
+            
+</style>
+</head>
+<body>
+  <div class="stage">
+    
+            <div class="pill">
+              <div class="heart-wrap">
+                <div class="ring"></div>
+                <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <div class="txt">دير جيم للحلقة<span>باش يوصلك كل تمرين جديد</span></div>
+              <div class="apex"><img src="../logos/red_apex_mark.png" alt="Apex" /></div>
+              <svg class="cursor" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#08080A" stroke-width="1.6">
+                <path d="M4 2l15 11-6.5 1.4L15 21l-2.6 1.2-2.6-6.5L5 20V2z"/>
+              </svg>
+            </div>
+            
+  </div>
+</body>
+</html>

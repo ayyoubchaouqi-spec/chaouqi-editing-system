@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PROOF_03 · Native iOS WhatsApp Coaching Check-In — CHAOUQI FIT</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wa-card {
+    width: 344px; border-radius: 22px; overflow: hidden; direction: ltr;
+    background: #0B141A; border: 1px solid rgba(255,255,255,0.13);
+    box-shadow: 0 22px 52px rgba(0,0,0,0.72), 0 0 24px rgba(0, 92, 75, 0.24);
+    animation: waPop 0.55s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .wa-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 13px; background: #1F2C34; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .wa-left { display: flex; align-items: center; gap: 9px; }
+  .wa-av {
+    width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+    background: #2A3942; border: 1px solid rgba(255,255,255,0.16);
+    display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #D1D7DB;
+  }
+  .wa-nm { font-size: 12.5px; font-weight: 700; color: #E9EDEF; line-height: 1.15; }
+  .wa-st { font-size: 10px; color: #8696A0; }
+  .wa-body {
+    padding: 12px 12px 13px; display: flex; flex-direction: column; gap: 7px;
+    background-color: #0B141A;
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .wa-in, .wa-out {
+    position: relative; max-width: 86%; padding: 7px 10px 6px;
+    font-size: 12px; line-height: 1.42; color: #E9EDEF;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+  .wa-in {
+    align-self: flex-start; background: #202C33; border-radius: 0 12px 12px 12px;
+    animation: w1 0.55s ease both;
+  }
+  .wa-out {
+    align-self: flex-end; background: #005C4B; border-radius: 12px 0 12px 12px;
+    animation: w2 0.55s ease both;
+  }
+  .wa-meta {
+    display: flex; justify-content: flex-end; align-items: center; gap: 4px;
+    font-size: 9.5px; color: rgba(233, 237, 239, 0.62); margin-top: 2px;
+  }
+  .ticks { color: #53BDEB; font-weight: 800; letter-spacing: -1.5px; font-size: 10px; }
+
+  @keyframes waPop { 0% { opacity: 0; transform: translateY(10px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes w1 { 0% { opacity: 0; transform: translateX(-8px); } 100% { opacity: 1; transform: translateX(0); } }
+  @keyframes w2 { 0% { opacity: 0; transform: translateX(8px); } 100% { opacity: 1; transform: translateX(0); } }
+</style>
+</head>
+<body>
+  <div class="wa-card">
+    <div class="wa-top">
+      <div class="wa-left">
+        <span style="color:#53BDEB;font-size:15px;font-weight:700;">‹</span>
+        <div class="wa-av">A·S</div>
+        <div>
+          <div class="wa-nm">Amine · Coaching</div>
+          <div class="wa-st">online</div>
+        </div>
+      </div>
+      <span style="color:#8696A0;font-size:13px;">📹 &nbsp; ✆</span>
+    </div>
+    <div class="wa-body">
+      <div class="wa-in">
+        Khoya Anas lyoum t3brt f sbah, -4.5 kg f 6 simanat w l'abdos bdaw kaybano 😮‍💨🔥
+        <div class="wa-meta"><span>19:12</span></div>
+      </div>
+      <div class="wa-in">
+        Choukran bzf 3la l'suivi dyalk wallah far9 kbir 🙏
+        <div class="wa-meta"><span>19:12</span></div>
+      </div>
+      <div class="wa-out">
+        Tstahl khoya Amine 💪 hada ghir l'bdaya, nkmelo 3la nfs l'rythme 🔥
+        <div class="wa-meta"><span>19:14</span><span class="ticks">✓✓</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

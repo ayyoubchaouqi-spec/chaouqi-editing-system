@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BG_04 · Chalk Minimal Studio Glow — CHAOUQI FIT</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #F6F6F9; }
+  .stage {
+    position: fixed; inset: 0; overflow: hidden;
+    background: radial-gradient(ellipse 90% 70% at 80% 15%, rgba(229,25,45,0.09) 0%, #F7F7FA 56%, #ECECF2 100%);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(10,10,14,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,10,14,0.055) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .ring {
+    position: absolute; width: 58vmin; height: 58vmin; right: -14vmin; bottom: -14vmin;
+    border-radius: 50%; border: 2px solid rgba(229,25,45,0.22);
+    animation: rot 26s linear infinite;
+  }
+  .ring::after {
+    content: ""; position: absolute; inset: 14px; border-radius: 50%;
+    border: 1.5px dashed rgba(10,10,14,0.14);
+  }
+  .accent-slash {
+    position: absolute; top: -15%; bottom: -15%; width: 12%; left: 10%;
+    transform: skewX(-22deg);
+    background: linear-gradient(180deg, rgba(229,25,45,0.14), rgba(229,25,45,0.02));
+    border-left: 2px solid rgba(229,25,45,0.45);
+    animation: driftS 8s ease-in-out infinite;
+  }
+  .tag {
+    position: absolute; top: 14px; left: 16px; font-family: 'Segoe UI', sans-serif;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.16em; color: rgba(15,15,20,0.48);
+  }
+  @keyframes rot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes driftS { 0%, 100% { transform: skewX(-22deg) translateX(0); } 50% { transform: skewX(-22deg) translateX(28px); } }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="grid"></div>
+    <div class="accent-slash"></div>
+    <div class="ring"></div>
+    <div class="tag">CHALK WORLD · MACROS &amp; PDF</div>
+  </div>
+</body>
+</html>

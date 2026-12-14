@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KIT_05 · Coach Lower Third — CHAOUQI FIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,900&family=Cairo:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cairo', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  @media (max-width: 360px) { .stage { transform: scale(0.76); } }
+  
+            .lt {
+              position: relative; display: inline-flex; align-items: center; gap: 11px;
+              padding: 10px 16px 10px 18px; border-radius: 12px;
+              background: linear-gradient(125deg, #17171E, #09090C);
+              border: 1px solid rgba(255,255,255,0.14);
+              box-shadow: 0 16px 40px rgba(0,0,0,0.56);
+              overflow: hidden;
+              animation: ltSlide 4.2s cubic-bezier(0.22,1,0.36,1) infinite;
+            }
+            .slash { position: absolute; right: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #E5192D, #991B1B); box-shadow: 0 0 18px rgba(229,25,45,0.85); }
+            .av { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(229,25,45,0.72); background: #0A0A0D; flex-shrink: 0; }
+            .av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+            .info h4 { font-size: 16px; font-weight: 900; color: #FFFFFF; line-height: 1.15; white-space: nowrap; }
+            .info .sub { font-size: 11px; color: #FCA5A5; font-weight: 700; margin-top: 2px; white-space: nowrap; }
+            .brand { padding-right: 11px; border-right: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; flex-shrink: 0; }
+            .brand img { height: 22px; width: auto; object-fit: contain; display: block; }
+            @keyframes ltSlide { 0% { clip-path: inset(0 0 0 100%); transform: translateX(18px); opacity: 0; } 16%, 86% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; } 98%, 100% { clip-path: inset(0 100% 0 0); transform: translateX(-14px); opacity: 0; } }
+            
+</style>
+</head>
+<body>
+  <div class="stage">
+    
+            <div class="lt">
+              <div class="slash"></div>
+              <div class="av"><img src="../red_avatar_studio.webp" alt="Anas" /></div>
+              <div class="info">
+                <h4>أنس شوقي</h4>
+                <div class="sub">كوتش تضخيم وعلوم الرياضة</div>
+              </div>
+              <div class="brand"><img src="../logos/red_logo_dark.png" alt="CHAOUQI FIT" /></div>
+            </div>
+            
+  </div>
+</body>
+</html>

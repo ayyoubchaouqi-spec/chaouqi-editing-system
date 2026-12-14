@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SM_02 · Follow + Bell — CHAOUQI FilmLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  @media (max-width: 360px) { .stage { transform: scale(0.80); } }
+  
+            .bar {
+              display: inline-flex; align-items: center; gap: 11px;
+              padding: 8px 10px 8px 15px; border-radius: 999px;
+              background: linear-gradient(135deg, #0E1938, #060B1D);
+              border: 1.5px solid rgba(147,197,253,0.32);
+              box-shadow: 0 14px 36px rgba(2,6,20,0.56), 0 0 22px rgba(41,121,255,0.18);
+              animation: barIn 4.0s cubic-bezier(0.22,1,0.36,1) infinite;
+            }
+            .av {
+              width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+              border: 2px solid #2979FF; background: #071026; flex-shrink: 0;
+            }
+            .av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+            .meta { text-align: right; white-space: nowrap; }
+            .meta .h { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; color: #FFFFFF; direction: ltr; }
+            .meta .s { font-size: 10.5px; color: #93C5FD; font-weight: 600; }
+            .fbtn {
+              position: relative; padding: 7px 15px; border-radius: 999px;
+              font-size: 12px; font-weight: 800; color: #FFFFFF;
+              background: linear-gradient(135deg, #2979FF, #1040E0);
+              overflow: hidden; min-width: 86px; text-align: center; white-space: nowrap;
+              animation: btnMorph 4.0s ease infinite;
+            }
+            .fbtn .a { animation: lblA 4.0s steps(1,end) infinite; }
+            .fbtn .b { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; animation: lblB 4.0s steps(1,end) infinite; }
+            .bell {
+              width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+              background: rgba(255,255,255,0.06); display: grid; place-items: center;
+              border: 1px solid rgba(147,197,253,0.22);
+              animation: bellPop 4.0s ease infinite;
+            }
+            .bell svg { width: 17px; height: 17px; stroke: #FFFFFF; fill: none; stroke-width: 2; transform-origin: 50% 20%; animation: bellShake 4.0s ease infinite; }
+            @keyframes barIn { 0% { transform: translateY(18px) scale(0.9); opacity: 0; } 12%, 88% { transform: translateY(0) scale(1); opacity: 1; } 98%, 100% { transform: translateY(-10px) scale(0.94); opacity: 0; } }
+            @keyframes btnMorph { 0%, 40% { background: #2979FF; color: #FFFFFF; transform: scale(1); } 44% { transform: scale(0.9); } 48%, 100% { background: #142248; color: #60A5FA; transform: scale(1); } }
+            @keyframes lblA { 0%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
+            @keyframes lblB { 0%, 44% { opacity: 0; } 45%, 100% { opacity: 1; } }
+            @keyframes bellPop { 0%, 48% { background: rgba(255,255,255,0.06); border-color: rgba(147,197,253,0.22); } 54%, 100% { background: rgba(41,121,255,0.26); border-color: #60A5FA; } }
+            @keyframes bellShake { 0%, 50% { transform: rotate(0deg); } 55% { transform: rotate(18deg); } 60% { transform: rotate(-16deg); } 65% { transform: rotate(12deg); } 70% { transform: rotate(-8deg); } 76%, 100% { transform: rotate(0deg); } }
+            
+</style>
+</head>
+<body>
+  <div class="stage">
+    
+            <div class="bar">
+              <div class="av"><img src="../blue_avatar_studio.webp" alt="Ayyoub Chaouqi" /></div>
+              <div class="meta">
+                <div class="h">@ayyoubchaouqi</div>
+                <div class="s"><bdi dir="ltr">+48K</bdi> · صناعة المحتوى</div>
+              </div>
+              <div class="fbtn"><span class="a">متابعة +</span><span class="b">متابع ✓</span></div>
+              <div class="bell">
+                <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+            </div>
+            
+  </div>
+</body>
+</html>

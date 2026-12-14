@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAOUQI FIT · Meal Macro Editorial Callout</title>
+  <style>
+    @font-face {
+      font-family: "CairoDisplay";
+      src: url("../../fonts/Cairo-Variable.ttf") format("truetype");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #08080A;
+      font-family: "CairoDisplay", system-ui, sans-serif;
+      user-select: none;
+    }
+    video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+      display: block;
+    }
+    /* Soft editorial top vignette ONLY for legible floating callout type */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 8, 12, 0.46) 0%, rgba(8, 8, 12, 0) 38%, rgba(8, 8, 12, 0.42) 100%);
+    }
+
+    /* Pure Minimal Editorial Tracking Callout (ZERO HUD Boxes) */
+    .callout-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      direction: ltr;
+    }
+
+    .callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .lead-line {
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      animation: drawLead 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes drawLead {
+      0%, 8% { stroke-dashoffset: 180; opacity: 0; }
+      24%, 82% { stroke-dashoffset: 0; opacity: 1; }
+      95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .anchor-ring {
+      transform-origin: 148px 344px;
+      animation: pulseAnchor 3.6s ease-out infinite;
+    }
+    @keyframes pulseAnchor {
+      0%, 6% { opacity: 0; transform: scale(0.4); }
+      20%, 80% { opacity: 0.55; transform: scale(1.65); }
+      95%, 100% { opacity: 0; transform: scale(1.9); }
+    }
+
+    .anchor-dot {
+      animation: fadeAnchor 3.6s ease-in-out infinite;
+    }
+    @keyframes fadeAnchor {
+      0%, 4% { opacity: 0; }
+      14%, 84% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+
+    .callout-text {
+      position: absolute;
+      top: 14%;
+      left: 34%;
+      text-align: left;
+      animation: floatText 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes floatText {
+      0%, 14% { opacity: 0; transform: translateY(8px); }
+      28%, 82% { opacity: 1; transform: translateY(0); }
+      95%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    .num-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1;
+    }
+    .big-num {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72), 0 0 20px rgba(229, 25, 45, 0.45);
+    }
+    .big-num span {
+      color: #FF2E43;
+      font-size: 20px;
+    }
+    .ar-unit {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+    .sub-line {
+      margin-top: 3px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.90);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sub-line i {
+      width: 14px;
+      height: 2px;
+      background: #E5192D;
+      display: inline-block;
+      border-radius: 9px;
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop playsinline src="../transitions/previews/tr02_a_plan.mp4"></video>
+  <div class="scrim"></div>
+  <div class="callout-layer">
+    <svg class="callout-svg" viewBox="0 0 240 392" fill="none">
+      <!-- Clean editorial leader line rising from the plate up to clean studio space -->
+      <path class="lead-line" d="M 148 344 L 116 250 L 90 108 L 80 108"
+            stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+      <circle class="anchor-ring" cx="148" cy="344" r="7" fill="#E5192D" />
+      <circle class="anchor-dot" cx="148" cy="344" r="4" fill="#E5192D" stroke="#FFFFFF" stroke-width="1.6" />
+    </svg>
+
+    <div class="callout-text">
+      <div class="num-row">
+        <span class="big-num">45<span>g</span></span>
+        <span class="ar-unit">بروتين</span>
+      </div>
+      <div class="sub-line"><i></i>650 KCAL</div>
+    </div>
+  </div>
+</body>
+</html>

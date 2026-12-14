@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PROOF_01 · Native Instagram DM — CHAOUQI FIT</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ig-phone {
+    width: 344px; border-radius: 22px; overflow: hidden;
+    background: #000000; border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72), 0 0 28px rgba(229, 25, 45, 0.18);
+    direction: ltr;
+    animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ig-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: #0B0B0D;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .ig-user { display: flex; align-items: center; gap: 9px; }
+  .ig-back { color: #FFFFFF; font-size: 16px; font-weight: 700; opacity: 0.9; margin-right: 2px; }
+  .ig-av {
+    width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(135deg, #27272A, #18181B); border: 1px solid rgba(255,255,255,0.16);
+    display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #D4D4D8;
+  }
+  .ig-name { font-size: 12.5px; font-weight: 700; color: #FAFAFA; line-height: 1.15; }
+  .ig-sub { font-size: 10px; color: #8E8E93; }
+  .ig-icons { display: flex; gap: 11px; color: #FFFFFF; opacity: 0.85; font-size: 13px; }
+
+  .ig-chat {
+    padding: 12px 13px 14px; display: flex; flex-direction: column; gap: 8px;
+    background: #000000;
+  }
+  .ig-time { text-align: center; font-size: 10px; font-weight: 600; color: #71717A; margin-bottom: 2px; }
+  .ig-row-in { display: flex; align-items: flex-end; gap: 7px; max-width: 88%; animation: mIn 0.55s cubic-bezier(0.22,1,0.36,1) both; }
+  .ig-mini-av { width: 22px; height: 22px; border-radius: 50%; background: #27272A; flex-shrink: 0; filter: blur(1.4px); }
+  .ig-bub-in {
+    position: relative; background: #262626; color: #F5F5F7;
+    padding: 9px 12px; border-radius: 18px 18px 18px 5px;
+    font-size: 12.5px; line-height: 1.42;
+  }
+  .ig-react {
+    position: absolute; bottom: -9px; left: 10px;
+    background: #1C1C1E; border: 1.5px solid #000000; border-radius: 999px;
+    padding: 1px 6px; font-size: 10.5px; box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  }
+  .ig-row-out {
+    align-self: flex-end; max-width: 82%; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+    margin-top: 6px; animation: mOut 0.55s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .ig-bub-out {
+    background: linear-gradient(135deg, #4F46E5 0%, #3797F0 100%);
+    color: #FFFFFF; padding: 8px 12px; border-radius: 18px 18px 5px 18px;
+    font-size: 12.2px; line-height: 1.38;
+  }
+  .ig-bub-out.sm { border-radius: 18px 5px 18px 18px; padding: 6px 11px; font-weight: 600; }
+  .ig-seen { font-size: 9.5px; color: #8E8E93; margin-right: 4px; }
+
+  @keyframes popIn { 0% { opacity: 0; transform: translateY(10px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes mIn { 0% { opacity: 0; transform: translateX(-10px); } 100% { opacity: 1; transform: translateX(0); } }
+  @keyframes mOut { 0% { opacity: 0; transform: translateX(10px); } 100% { opacity: 1; transform: translateX(0); } }
+</style>
+</head>
+<body>
+  <div class="ig-phone">
+    <div class="ig-header">
+      <div class="ig-user">
+        <span class="ig-back">‹</span>
+        <div class="ig-av">M·K</div>
+        <div>
+          <div class="ig-name">Client · Verified</div>
+          <div class="ig-sub">Instagram Direct · @chaouqi_fitt</div>
+        </div>
+      </div>
+      <div class="ig-icons"><span>✆</span><span>📹</span></div>
+    </div>
+    <div class="ig-chat">
+      <div class="ig-time">Today 10:14</div>
+      <div class="ig-row-in">
+        <div class="ig-mini-av"></div>
+        <div class="ig-bub-in">
+          Akhy anas chukran bzf jrbt had sbah le programme d dsder wa l3afya 😍🔥
+          <span class="ig-react">❤️</span>
+        </div>
+      </div>
+      <div class="ig-row-out">
+        <div class="ig-bub-out">Sbha wraha der dek chi li 9lt lik 🫡</div>
+        <div class="ig-bub-out sm">40 day 🔥</div>
+        <div class="ig-seen">Seen</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
